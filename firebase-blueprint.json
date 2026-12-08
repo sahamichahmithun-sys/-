@@ -1,0 +1,403 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user workspace root document for Dinlipi cloud sync.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "displayName", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "User preferences for currency, goals, theme, and daily limits.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["default"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "currency": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "currencySymbol": { "type": "string", "minLength": 1, "maxLength": 6 },
+        "weekStart": { "type": "string", "enum": ["saturday", "sunday", "monday"] },
+        "weightUnit": { "type": "string", "enum": ["kg", "lb"] },
+        "theme": { "type": "string", "enum": ["light", "dark", "auto"] },
+        "accentTheme": { "type": "string", "enum": ["indigo", "emerald", "rose", "amber", "ocean"] },
+        "officeWeeklyTargetHours": { "type": "number" },
+        "gymWeeklyGoal": { "type": "number" },
+        "dailySpendLimit": { "type": "number" },
+        "dailyWaterGoal": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "currency", "currencySymbol", "weekStart", "weightUnit", "theme", "officeWeeklyTargetHours", "gymWeeklyGoal", "updatedAt"]
+    },
+    "ActiveTimer": {
+      "title": "ActiveTimer",
+      "description": "Currently running live activity timer.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "enum": ["current"] },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "start": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "tags": { "type": "array" },
+        "note": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "categoryId", "title", "start", "tags", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Custom or overridden activity, expense, or task category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["activity", "expense", "task"] },
+        "color": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "type", "color", "icon", "updatedAt"]
+    },
+    "Account": {
+      "title": "Account",
+      "description": "Cash, bank, or mobile wallet account.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "type": { "type": "string", "enum": ["cash", "bank", "mobile"] },
+        "startingBalance": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "type", "startingBalance", "updatedAt"]
+    },
+    "Activity": {
+      "title": "Activity",
+      "description": "Logged daily activity or focus session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "start": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "end": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "durationMin": { "type": "number" },
+        "note": { "type": "string", "maxLength": 1000 },
+        "mood": { "type": "number" },
+        "energy": { "type": "number" },
+        "tags": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "categoryId", "title", "start", "end", "durationMin", "tags", "updatedAt"]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Expense, income, or transfer transaction.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["expense", "income", "transfer"] },
+        "amount": { "type": "number" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "toAccountId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 500 },
+        "tags": { "type": "array" },
+        "linkedActivityId": { "type": "string", "maxLength": 128 },
+        "linkedTaskId": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "type", "amount", "categoryId", "accountId", "date", "tags", "updatedAt"]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "Personal task with optional due date, recurrence, and subtasks.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "due": { "type": "string", "maxLength": 40 },
+        "priority": { "type": "string", "enum": ["low", "med", "high"] },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "status": { "type": "string", "enum": ["todo", "done"] },
+        "completedAt": { "type": "string", "maxLength": 40 },
+        "recurrence": { "type": "string", "enum": ["none", "daily", "weekly", "monthly"] },
+        "note": { "type": "string", "maxLength": 1000 },
+        "subtasks": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "priority", "categoryId", "status", "subtasks", "updatedAt"]
+    },
+    "Habit": {
+      "title": "Habit",
+      "description": "Recurring daily or weekly habit with completion date keys.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetPerPeriod": { "type": "number" },
+        "period": { "type": "string", "enum": ["daily", "weekly"] },
+        "color": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "createdAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "log": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "targetPerPeriod", "period", "color", "createdAt", "log", "updatedAt"]
+    },
+    "Budget": {
+      "title": "Budget",
+      "description": "Monthly spending cap for a category.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "month": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "limit": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "categoryId", "month", "limit", "updatedAt"]
+    },
+    "RecurringExpenseRule": {
+      "title": "RecurringExpenseRule",
+      "description": "Scheduled recurring bill or income rule.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "type": { "type": "string", "enum": ["expense", "income"] },
+        "amount": { "type": "number" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "accountId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "cadence": { "type": "string", "enum": ["daily", "weekly", "monthly"] },
+        "nextDueDate": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "type", "amount", "categoryId", "accountId", "cadence", "nextDueDate", "active", "updatedAt"]
+    },
+    "DebtRecord": {
+      "title": "DebtRecord",
+      "description": "Money owed to or by another person.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "person": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "direction": { "type": "string", "enum": ["owed_to_me", "i_owe"] },
+        "amount": { "type": "number" },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 500 },
+        "settled": { "type": "boolean" },
+        "settledAt": { "type": "string", "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "person", "direction", "amount", "date", "settled", "updatedAt"]
+    },
+    "Exercise": {
+      "title": "Exercise",
+      "description": "Custom gym exercise metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "muscleGroup": { "type": "string", "enum": ["Chest", "Back", "Legs", "Shoulders", "Arms", "Core", "Cardio", "Full Body"] },
+        "isCustom": { "type": "boolean" },
+        "equipment": { "type": "string", "maxLength": 120 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "muscleGroup", "isCustom", "updatedAt"]
+    },
+    "WorkoutTemplate": {
+      "title": "WorkoutTemplate",
+      "description": "Reusable workout routine template.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "exerciseIds": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "exerciseIds", "updatedAt"]
+    },
+    "Workout": {
+      "title": "Workout",
+      "description": "Logged gym workout session.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "templateId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "durationMin": { "type": "number" },
+        "note": { "type": "string", "maxLength": 1000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "date", "title", "durationMin", "updatedAt"]
+    },
+    "WorkoutSet": {
+      "title": "WorkoutSet",
+      "description": "Individual logged set within a workout.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "workoutId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "exerciseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "setNumber": { "type": "number" },
+        "reps": { "type": "number" },
+        "weight": { "type": "number" },
+        "isPR": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "workoutId", "exerciseId", "setNumber", "reps", "weight", "isPR", "updatedAt"]
+    },
+    "BodyMetric": {
+      "title": "BodyMetric",
+      "description": "Bodyweight and body measurements entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "date": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "weight": { "type": "number" },
+        "extras": { "type": "object" },
+        "note": { "type": "string", "maxLength": 500 },
+        "photoNote": { "type": "string", "maxLength": 200 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "date", "extras", "updatedAt"]
+    },
+    "DailyCheckIn": {
+      "title": "DailyCheckIn",
+      "description": "Daily hydration, mood, energy, reflection, and gratitude check-in.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateKey": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "waterGlasses": { "type": "number" },
+        "waterGoal": { "type": "number" },
+        "mood": { "type": "number" },
+        "energy": { "type": "number" },
+        "journalNote": { "type": "string", "maxLength": 1500 },
+        "gratitude": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "dateKey", "waterGlasses", "waterGoal", "updatedAt"]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Personal savings target and accumulated progress.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetAmount": { "type": "number" },
+        "savedAmount": { "type": "number" },
+        "color": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "targetDate": { "type": "string", "maxLength": 20 },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "name", "targetAmount", "savedAmount", "color", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user workspace root document."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User settings document."
+    },
+    "/users/{userId}/activeTimer/{timerId}": {
+      "schema": { "$ref": "#/entities/ActiveTimer" },
+      "description": "Live activity timer state."
+    },
+    "/users/{userId}/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "User categories."
+    },
+    "/users/{userId}/accounts/{accountId}": {
+      "schema": { "$ref": "#/entities/Account" },
+      "description": "User financial accounts."
+    },
+    "/users/{userId}/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/Activity" },
+      "description": "User logged activities."
+    },
+    "/users/{userId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "User financial transactions."
+    },
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "User tasks and subtasks."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/Habit" },
+      "description": "User habits and completion logs."
+    },
+    "/users/{userId}/budgets/{budgetId}": {
+      "schema": { "$ref": "#/entities/Budget" },
+      "description": "User monthly category budgets."
+    },
+    "/users/{userId}/recurringRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/RecurringExpenseRule" },
+      "description": "User recurring bill and income rules."
+    },
+    "/users/{userId}/debts/{debtId}": {
+      "schema": { "$ref": "#/entities/DebtRecord" },
+      "description": "User debt tracker records."
+    },
+    "/users/{userId}/exercises/{exerciseId}": {
+      "schema": { "$ref": "#/entities/Exercise" },
+      "description": "User custom gym exercises."
+    },
+    "/users/{userId}/workoutTemplates/{templateId}": {
+      "schema": { "$ref": "#/entities/WorkoutTemplate" },
+      "description": "User workout templates."
+    },
+    "/users/{userId}/workouts/{workoutId}": {
+      "schema": { "$ref": "#/entities/Workout" },
+      "description": "User logged workouts."
+    },
+    "/users/{userId}/workoutSets/{setId}": {
+      "schema": { "$ref": "#/entities/WorkoutSet" },
+      "description": "User logged workout sets."
+    },
+    "/users/{userId}/bodyMetrics/{metricId}": {
+      "schema": { "$ref": "#/entities/BodyMetric" },
+      "description": "User body metric logs."
+    },
+    "/users/{userId}/dailyCheckIns/{checkInId}": {
+      "schema": { "$ref": "#/entities/DailyCheckIn" },
+      "description": "User daily check-ins."
+    },
+    "/users/{userId}/savingsGoals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User savings goals."
+    }
+  }
+}

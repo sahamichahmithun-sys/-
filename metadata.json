@@ -1,0 +1,6 @@
+{
+  "name": "DayLedger — Life Tracker",
+  "description": "Offline-first personal tracker uniting daily activities, expenses, budgets, gym workouts, tasks, and habits on one timeline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
